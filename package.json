@@ -1,0 +1,39 @@
+{
+  "name": "we-node-project",
+  "version": "1.0.0",
+  "description": "A structured Node.js + Express project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "node --test",
+    "typeorm": "typeorm",
+    "migration:create": "typeorm migration:create src/migrations/CreateResultsTable -o",
+    "migration:generate": "typeorm migration:generate -d src/config/data-source.js src/migrations/CreateItemsTable -o --esm",
+    "migration:run": "typeorm migration:run -d src/config/data-source.js",
+    "migration:revert": "typeorm migration:revert -d src/config/data-source.js",
+    "migration:show": "typeorm migration:show -d src/config/data-source.js",
+    "seed": "node src/seed/seed.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "morgan": "^1.10.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^1.1.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}
